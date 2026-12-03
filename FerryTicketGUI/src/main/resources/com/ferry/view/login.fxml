@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ferry.controller.AuthController"
+            styleClass="login-root">
+    <center>
+        <HBox spacing="0" BorderPane.alignment="CENTER">
+
+            <VBox prefWidth="420" spacing="22" styleClass="login-brand-panel">
+                <padding>
+                    <Insets top="54" right="38" bottom="40" left="42"/>
+                </padding>
+
+                <Label text="FERRYGO" styleClass="brand-wordmark"/>
+
+                <Label text="Sail smoothly.&#10;Travel confidently."
+                       styleClass="brand-headline"
+                       wrapText="true"/>
+
+                <Label text="Sistem pemesanan tiket kapal ferry yang memudahkan perjalanan antarpulau."
+                       styleClass="brand-description"
+                       wrapText="true"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label text="BAKAUHENI  •  MERAK  •  GILIMANUK  •  KETAPANG"
+                       styleClass="brand-routes"
+                       wrapText="true"/>
+
+                <Label text="FERRY TICKET RESERVATION SYSTEM"
+                       styleClass="brand-caption"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="18"
+                  styleClass="login-form-panel"
+                  HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="42" right="54" bottom="42" left="54"/>
+                </padding>
+
+                <VBox spacing="6" maxWidth="560">
+                    <Label text="Selamat datang" styleClass="page-title"/>
+                    <Label text="Masuk ke akun FerryGo atau buat akun Customer baru."
+                           styleClass="muted-text"
+                           wrapText="true"/>
+                </VBox>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE"
+                         maxWidth="560"
+                         prefHeight="490"
+                         VBox.vgrow="ALWAYS"
+                         styleClass="auth-tabs">
+
+                    <tabs>
+
+                        <!-- CUSTOMER LOGIN -->
+                        <Tab text="Customer">
+                            <content>
+                                <VBox spacing="16" styleClass="auth-card">
+                                    <padding>
+                                        <Insets top="30" right="28" bottom="28" left="28"/>
+                                    </padding>
+
+                                    <Label text="Customer Login" styleClass="section-title"/>
+                                    <Label text="Gunakan username dan password akun kamu."
+                                           styleClass="muted-text"/>
+
+                                    <VBox spacing="6">
+                                        <Label text="Username" styleClass="field-label"/>
+                                        <TextField fx:id="customerUsernameField"
+                                                   promptText="Masukkan username"
+                                                   styleClass="text-input"/>
+                                    </VBox>
+
+                                    <VBox spacing="6">
+                                        <Label text="Password" styleClass="field-label"/>
+                                        <PasswordField fx:id="customerPasswordField"
+                                                       promptText="Masukkan password"
+                                                       styleClass="text-input"
+                                                       onAction="#handleCustomerLogin"/>
+                                    </VBox>
+
+                                    <Button text="Masuk sebagai Customer"
+                                            onAction="#handleCustomerLogin"
+                                            styleClass="primary-button"
+                                            maxWidth="Infinity"/>
+
+                                    <Label text="Belum memiliki akun? Pilih tab Buat Akun."
+                                           styleClass="helper-text"
+                                           wrapText="true"/>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <!-- ADMIN LOGIN -->
+                        <Tab text="Administrator">
+                            <content>
+                                <VBox spacing="16" styleClass="auth-card">
+                                    <padding>
+                                        <Insets top="30" right="28" bottom="28" left="28"/>
+                                    </padding>
+
+                                    <Label text="Administrator Login" styleClass="section-title"/>
+                                    <Label text="Halaman ini khusus petugas pengelola FerryGo."
+                                           styleClass="muted-text"
+                                           wrapText="true"/>
+
+                                    <VBox spacing="6">
+                                        <Label text="Username Admin" styleClass="field-label"/>
+                                        <TextField fx:id="adminUsernameField"
+                                                   promptText="Username admin"
+                                                   styleClass="text-input"/>
+                                    </VBox>
+
+                                    <VBox spacing="6">
+                                        <Label text="Password Admin" styleClass="field-label"/>
+                                        <PasswordField fx:id="adminPasswordField"
+                                                       promptText="Password admin"
+                                                       styleClass="text-input"
+                                                       onAction="#handleAdminLogin"/>
+                                    </VBox>
+
+                                    <Button text="Masuk sebagai Admin"
+                                            onAction="#handleAdminLogin"
+                                            styleClass="primary-button"
+                                            maxWidth="Infinity"/>
+
+                                    <Label text="Akun admin awal dibuat melalui query SQL."
+                                           styleClass="helper-text"
+                                           wrapText="true"/>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <!-- CUSTOMER REGISTRATION -->
+                        <Tab text="Buat Akun">
+                            <content>
+                                <VBox spacing="8" styleClass="auth-card">
+                                    <padding>
+                                        <Insets top="15" right="28" bottom="16" left="28"/>
+                                    </padding>
+
+                                    <Label text="Buat Akun Customer"
+                                           styleClass="section-title"/>
+
+                                    <GridPane hgap="12" vgap="6">
+
+                                        <columnConstraints>
+                                            <ColumnConstraints percentWidth="50"/>
+                                            <ColumnConstraints percentWidth="50"/>
+                                        </columnConstraints>
+
+                                        <Label text="Nama lengkap"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="0"
+                                               GridPane.columnIndex="0"/>
+
+                                        <Label text="Nomor telepon"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="0"
+                                               GridPane.columnIndex="1"/>
+
+                                        <TextField fx:id="registerNameField"
+                                                   promptText="Nama sesuai identitas"
+                                                   GridPane.rowIndex="1"
+                                                   GridPane.columnIndex="0"
+                                                   styleClass="text-input"/>
+
+                                        <TextField fx:id="registerPhoneField"
+                                                   promptText="08xxxxxxxxxx"
+                                                   GridPane.rowIndex="1"
+                                                   GridPane.columnIndex="1"
+                                                   styleClass="text-input"/>
+
+                                        <Label text="Email"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="2"
+                                               GridPane.columnIndex="0"/>
+
+                                        <Label text="Alamat"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="2"
+                                               GridPane.columnIndex="1"/>
+
+                                        <TextField fx:id="registerEmailField"
+                                                   promptText="nama@email.com"
+                                                   GridPane.rowIndex="3"
+                                                   GridPane.columnIndex="0"
+                                                   styleClass="text-input"/>
+
+                                        <TextField fx:id="registerAddressField"
+                                                   promptText="Alamat domisili"
+                                                   GridPane.rowIndex="3"
+                                                   GridPane.columnIndex="1"
+                                                   styleClass="text-input"/>
+
+                                        <Label text="Username"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="4"
+                                               GridPane.columnIndex="0"/>
+
+                                        <Label text="Password (min. 8 karakter)"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="4"
+                                               GridPane.columnIndex="1"/>
+
+                                        <TextField fx:id="registerUsernameField"
+                                                   promptText="Buat username"
+                                                   GridPane.rowIndex="5"
+                                                   GridPane.columnIndex="0"
+                                                   styleClass="text-input"/>
+
+                                        <PasswordField fx:id="registerPasswordField"
+                                                       promptText="Buat password"
+                                                       GridPane.rowIndex="5"
+                                                       GridPane.columnIndex="1"
+                                                       styleClass="text-input"/>
+
+                                        <Label text="Konfirmasi password"
+                                               styleClass="field-label"
+                                               GridPane.rowIndex="6"
+                                               GridPane.columnIndex="0"/>
+
+                                        <PasswordField fx:id="registerConfirmPasswordField"
+                                                       promptText="Ulangi password"
+                                                       GridPane.rowIndex="7"
+                                                       GridPane.columnIndex="0"
+                                                       styleClass="text-input"/>
+                                    </GridPane>
+
+                                    <Button text="Daftar Akun"
+                                            onAction="#handleRegister"
+                                            styleClass="primary-button"
+                                            maxWidth="Infinity"/>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                    </tabs>
+                </TabPane>
+
+                <Label text="© FerryGo • Academic JavaFX Project"
+                       styleClass="helper-text"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

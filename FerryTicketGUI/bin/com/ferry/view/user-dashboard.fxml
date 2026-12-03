@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ferry.controller.UserController"
+            styleClass="dashboard-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="18"
+              styleClass="top-bar">
+
+            <padding>
+                <Insets top="18" right="28" bottom="18" left="30"/>
+            </padding>
+
+            <VBox spacing="2">
+                <Label text="FERRYGO" styleClass="top-brand"/>
+                <Label text="CUSTOMER PORTAL" styleClass="top-caption"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="welcomeLabel"
+                   text="Halo, Customer"
+                   styleClass="welcome-label"/>
+
+            <Button text="Keluar"
+                    onAction="#handleLogout"
+                    styleClass="outline-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 styleClass="main-tabs">
+
+            <tabs>
+
+                <Tab text="Pesan Tiket">
+                    <content>
+                        <ScrollPane fitToWidth="true"
+                                    styleClass="content-scroll">
+
+                            <content>
+                                <VBox spacing="20"
+                                      styleClass="page-content">
+
+                                    <VBox spacing="5">
+                                        <Label text="Rencanakan perjalanan"
+                                               styleClass="page-title"/>
+
+                                        <Label text="Pilih rute dan jadwal, masukkan data setiap penumpang, lalu selesaikan pembayaran."
+                                               styleClass="muted-text"
+                                               wrapText="true"/>
+                                    </VBox>
+
+                                    <VBox spacing="12"
+                                          styleClass="content-card">
+
+                                        <Label text="01  •  PERJALANAN"
+                                               styleClass="section-title"/>
+
+                                        <GridPane hgap="14" vgap="8">
+
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="50"/>
+                                                <ColumnConstraints percentWidth="50"/>
+                                            </columnConstraints>
+
+                                            <Label text="Rute perjalanan"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Jadwal keberangkatan"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <ComboBox fx:id="routeCombo"
+                                                      promptText="Pilih rute"
+                                                      maxWidth="Infinity"
+                                                      GridPane.rowIndex="1"
+                                                      GridPane.columnIndex="0"
+                                                      styleClass="combo-input"/>
+
+                                            <ComboBox fx:id="scheduleCombo"
+                                                      promptText="Pilih jadwal"
+                                                      maxWidth="Infinity"
+                                                      GridPane.rowIndex="1"
+                                                      GridPane.columnIndex="1"
+                                                      styleClass="combo-input"/>
+                                        </GridPane>
+                                    </VBox>
+
+                                    <VBox spacing="12"
+                                          styleClass="content-card">
+
+                                        <Label text="02  •  KENDARAAN"
+                                               styleClass="section-title"/>
+
+                                        <CheckBox fx:id="vehicleCheckBox"
+                                                  text="Saya membawa kendaraan"
+                                                  onAction="#handleVehicleToggle"
+                                                  styleClass="check-option"/>
+
+                                        <GridPane hgap="14" vgap="8">
+
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="50"/>
+                                                <ColumnConstraints percentWidth="50"/>
+                                            </columnConstraints>
+
+                                            <Label text="Golongan kendaraan"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Nomor polisi"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <ComboBox fx:id="vehicleCategoryCombo"
+                                                      promptText="Pilih golongan"
+                                                      maxWidth="Infinity"
+                                                      GridPane.rowIndex="1"
+                                                      GridPane.columnIndex="0"
+                                                      styleClass="combo-input"/>
+
+                                            <TextField fx:id="plateField"
+                                                       promptText="Contoh: B 1299 AMZ"
+                                                       maxWidth="Infinity"
+                                                       GridPane.rowIndex="1"
+                                                       GridPane.columnIndex="1"
+                                                       styleClass="text-input"/>
+                                        </GridPane>
+
+                                        <Label text="Berat kendaraan tidak diminta. Golongan dan nomor polisi berlaku untuk seluruh tiket dalam booking."
+                                               styleClass="helper-text"
+                                               wrapText="true"/>
+                                    </VBox>
+
+                                    <VBox spacing="12"
+                                          styleClass="content-card">
+
+                                        <Label text="03  •  DATA PENUMPANG"
+                                               styleClass="section-title"/>
+
+                                        <GridPane hgap="12" vgap="8">
+
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="50"/>
+                                                <ColumnConstraints percentWidth="50"/>
+                                            </columnConstraints>
+
+                                            <Label text="Nama lengkap"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Nomor telepon"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <TextField fx:id="passengerNameField"
+                                                       promptText="Nama penumpang"
+                                                       GridPane.rowIndex="1"
+                                                       GridPane.columnIndex="0"
+                                                       styleClass="text-input"/>
+
+                                            <TextField fx:id="passengerPhoneField"
+                                                       promptText="Nomor telepon"
+                                                       GridPane.rowIndex="1"
+                                                       GridPane.columnIndex="1"
+                                                       styleClass="text-input"/>
+
+                                            <Label text="Email"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="2"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Alamat"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="2"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <TextField fx:id="passengerEmailField"
+                                                       promptText="Email penumpang"
+                                                       GridPane.rowIndex="3"
+                                                       GridPane.columnIndex="0"
+                                                       styleClass="text-input"/>
+
+                                            <TextField fx:id="passengerAddressField"
+                                                       promptText="Alamat penumpang"
+                                                       GridPane.rowIndex="3"
+                                                       GridPane.columnIndex="1"
+                                                       styleClass="text-input"/>
+                                        </GridPane>
+
+                                        <HBox alignment="CENTER_LEFT"
+                                              spacing="12">
+
+                                            <Button text="+ Tambahkan penumpang"
+                                                    onAction="#handleAddPassenger"
+                                                    styleClass="secondary-button"/>
+
+                                            <Button text="Hapus yang dipilih"
+                                                    onAction="#handleRemovePassenger"
+                                                    styleClass="text-button"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="Satu baris = satu tiket"
+                                                   styleClass="helper-text"/>
+                                        </HBox>
+
+                                        <TableView fx:id="passengerTable"
+                                                   prefHeight="155"
+                                                   styleClass="data-table">
+
+                                            <columns>
+                                                <TableColumn fx:id="passengerNameColumn"
+                                                             text="Nama penumpang"
+                                                             prefWidth="240"/>
+
+                                                <TableColumn fx:id="passengerPhoneColumn"
+                                                             text="Telepon"
+                                                             prefWidth="160"/>
+
+                                                <TableColumn fx:id="passengerEmailColumn"
+                                                             text="Email"
+                                                             prefWidth="220"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+
+                                    <VBox spacing="12"
+                                          styleClass="content-card">
+
+                                        <Label text="04  •  PEMBAYARAN"
+                                               styleClass="section-title"/>
+
+                                        <GridPane hgap="14" vgap="8">
+
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="50"/>
+                                                <ColumnConstraints percentWidth="50"/>
+                                            </columnConstraints>
+
+                                            <Label text="Bank tujuan transfer"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Nomor referensi transfer"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <ComboBox fx:id="bankCombo"
+                                                      maxWidth="Infinity"
+                                                      GridPane.rowIndex="1"
+                                                      GridPane.columnIndex="0"
+                                                      styleClass="combo-input"/>
+
+                                            <TextField fx:id="transferReferenceField"
+                                                       promptText="Masukkan kode / referensi transfer"
+                                                       GridPane.rowIndex="1"
+                                                       GridPane.columnIndex="1"
+                                                       styleClass="text-input"/>
+                                        </GridPane>
+
+                                        <Label fx:id="bankAccountLabel"
+                                               text="Transfer ke rekening FerryGo"
+                                               styleClass="bank-info"
+                                               wrapText="true"/>
+
+                                        <Label fx:id="farePreviewLabel"
+                                               text="Pilih jadwal untuk melihat estimasi tarif."
+                                               styleClass="fare-preview"
+                                               wrapText="true"/>
+
+                                        <Button text="Buat Booking dan Tampilkan Receipt"
+                                                onAction="#handleCreateBooking"
+                                                styleClass="primary-button"
+                                                maxWidth="Infinity"/>
+
+                                    </VBox>
+
+                                    <VBox spacing="12"
+                                          styleClass="content-card">
+
+                                        <Label text="05  •  RECEIPT / BOARDING PASS"
+                                               styleClass="section-title"/>
+
+                                        <Label text="Receipt akan terbuka otomatis setelah booking berhasil. Kamu juga dapat membuka kembali receipt terakhir melalui tombol berikut."
+                                               styleClass="muted-text"
+                                               wrapText="true"/>
+
+                                        <Button text="Lihat Receipt Terakhir"
+                                                onAction="#handleShowLatestReceipt"
+                                                styleClass="secondary-button"
+                                                maxWidth="Infinity"/>
+                                    </VBox>
+
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </content>
+                </Tab>
+
+                <Tab text="Riwayat Booking">
+                    <content>
+                        <VBox spacing="18"
+                              styleClass="page-content">
+
+                            <VBox spacing="5">
+                                <Label text="Riwayat perjalanan"
+                                       styleClass="page-title"/>
+
+                                <Label text="Lihat status pembayaran dan buka kembali receipt setiap booking."
+                                       styleClass="muted-text"
+                                       wrapText="true"/>
+                            </VBox>
+
+                            <HBox spacing="10">
+
+                                <Button text="Muat ulang"
+                                        onAction="#handleRefreshHistory"
+                                        styleClass="secondary-button"/>
+
+                                <Button text="Lihat &amp; Cetak Receipt"
+                                        onAction="#handleViewReceipt"
+                                        styleClass="primary-button"/>
+                            </HBox>
+
+                            <TableView fx:id="historyTable"
+                                       VBox.vgrow="ALWAYS"
+                                       styleClass="data-table">
+
+                                <columns>
+
+                                    <TableColumn fx:id="historyCodeColumn"
+                                                 text="Booking"
+                                                 prefWidth="190"/>
+
+                                    <TableColumn fx:id="historyRouteColumn"
+                                                 text="Rute"
+                                                 prefWidth="190"/>
+
+                                    <TableColumn fx:id="historyDepartureColumn"
+                                                 text="Keberangkatan"
+                                                 prefWidth="180"/>
+
+                                    <TableColumn fx:id="historyCountColumn"
+                                                 text="Tiket"
+                                                 prefWidth="70"/>
+
+                                    <TableColumn fx:id="historyTotalColumn"
+                                                 text="Total"
+                                                 prefWidth="150"/>
+
+                                    <TableColumn fx:id="historyStatusColumn"
+                                                 text="Status Pembayaran"
+                                                 prefWidth="190"/>
+                                </columns>
+                            </TableView>
+
+                        </VBox>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

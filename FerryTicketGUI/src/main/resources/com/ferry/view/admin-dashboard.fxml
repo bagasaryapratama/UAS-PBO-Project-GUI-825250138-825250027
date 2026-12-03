@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ferry.controller.AdminController"
+            styleClass="dashboard-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="18"
+              styleClass="top-bar">
+
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="22"/>
+            </padding>
+
+            <VBox spacing="2">
+                <Label text="FERRYGO" styleClass="top-brand"/>
+                <Label text="ADMIN CONSOLE" styleClass="top-caption"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="adminWelcomeLabel"
+                   text="Administrator"
+                   styleClass="welcome-label"
+                   maxWidth="300"
+                   textOverrun="ELLIPSIS"/>
+
+            <Button text="Keluar"
+                    onAction="#handleLogout"
+                    styleClass="outline-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 styleClass="main-tabs">
+
+            <tabs>
+
+                <!-- TAB KELOLA JADWAL -->
+                <Tab text="Kelola Jadwal">
+
+                    <content>
+                        <ScrollPane fitToWidth="true"
+                                    fitToHeight="false"
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="AS_NEEDED"
+                                    pannable="true"
+                                    styleClass="content-scroll">
+
+                            <content>
+                                <VBox spacing="16"
+                                      styleClass="page-content">
+
+                                    <VBox spacing="5">
+                                        <Label text="Manajemen jadwal ferry"
+                                               styleClass="page-title"/>
+
+                                        <Label text="Administrator dapat menambahkan, mengubah, dan menghapus jadwal keberangkatan."
+                                               styleClass="muted-text"
+                                               wrapText="true"/>
+                                    </VBox>
+
+                                    <!-- FORM JADWAL -->
+                                    <VBox spacing="12"
+                                          styleClass="content-card">
+
+                                        <Label text="FORM JADWAL"
+                                               styleClass="section-title"/>
+
+                                        <GridPane hgap="12"
+                                                  vgap="10"
+                                                  maxWidth="Infinity">
+
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="0"/>
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="0"/>
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="0"/>
+                                            </columnConstraints>
+
+                                            <Label text="Rute"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Nama kapal"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <Label text="Jenis layanan"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="0"
+                                                   GridPane.columnIndex="2"/>
+
+                                            <ComboBox fx:id="routeCombo"
+                                                      promptText="Pilih rute"
+                                                      maxWidth="Infinity"
+                                                      GridPane.hgrow="ALWAYS"
+                                                      GridPane.rowIndex="1"
+                                                      GridPane.columnIndex="0"
+                                                      styleClass="combo-input"/>
+
+                                            <TextField fx:id="ferryNameField"
+                                                       promptText="Contoh: KMP Ferizy"
+                                                       maxWidth="Infinity"
+                                                       GridPane.hgrow="ALWAYS"
+                                                       GridPane.rowIndex="1"
+                                                       GridPane.columnIndex="1"
+                                                       styleClass="text-input"/>
+
+                                            <ComboBox fx:id="serviceCombo"
+                                                      promptText="Reguler / Express"
+                                                      maxWidth="Infinity"
+                                                      GridPane.hgrow="ALWAYS"
+                                                      GridPane.rowIndex="1"
+                                                      GridPane.columnIndex="2"
+                                                      styleClass="combo-input"/>
+
+                                            <Label text="Tanggal berangkat"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="2"
+                                                   GridPane.columnIndex="0"/>
+
+                                            <Label text="Jam berangkat"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="2"
+                                                   GridPane.columnIndex="1"/>
+
+                                            <Label text="Deck"
+                                                   styleClass="field-label"
+                                                   GridPane.rowIndex="2"
+                                                   GridPane.columnIndex="2"/>
+
+                                            <DatePicker fx:id="departureDatePicker"
+                                                        maxWidth="Infinity"
+                                                        GridPane.hgrow="ALWAYS"
+                                                        GridPane.rowIndex="3"
+                                                        GridPane.columnIndex="0"
+                                                        styleClass="combo-input"/>
+
+                                            <ComboBox fx:id="departureTimeCombo"
+                                                      promptText="Pilih jam"
+                                                      maxWidth="Infinity"
+                                                      GridPane.hgrow="ALWAYS"
+                                                      GridPane.rowIndex="3"
+                                                      GridPane.columnIndex="1"
+                                                      styleClass="combo-input"/>
+
+                                            <TextField fx:id="deckField"
+                                                       promptText="Nomor deck"
+                                                       maxWidth="Infinity"
+                                                       GridPane.hgrow="ALWAYS"
+                                                       GridPane.rowIndex="3"
+                                                       GridPane.columnIndex="2"
+                                                       styleClass="text-input"/>
+
+                                        </GridPane>
+
+                                        <VBox spacing="9">
+
+                                            <CheckBox fx:id="activeCheckBox"
+                                                      text="Jadwal aktif dan dapat dipesan"
+                                                      styleClass="check-option"/>
+
+                                            <FlowPane alignment="CENTER_LEFT"
+                                                      hgap="9"
+                                                      vgap="8">
+
+                                                <Button text="Bersihkan"
+                                                        onAction="#handleClearScheduleForm"
+                                                        styleClass="text-button"/>
+
+                                                <Button text="Tambah Jadwal"
+                                                        onAction="#handleAddSchedule"
+                                                        styleClass="secondary-button"/>
+
+                                                <Button text="Simpan Perubahan"
+                                                        onAction="#handleUpdateSchedule"
+                                                        styleClass="primary-button"/>
+
+                                                <Button text="Hapus"
+                                                        onAction="#handleDeleteSchedule"
+                                                        styleClass="danger-button"/>
+
+                                            </FlowPane>
+
+                                        </VBox>
+
+                                        <Label text="Check-in dihitung otomatis 60 menit sebelum keberangkatan. Durasi Reguler 150 menit dan Express 90 menit."
+                                               styleClass="helper-text"
+                                               wrapText="true"/>
+
+                                    </VBox>
+
+                                    <!-- DAFTAR JADWAL -->
+                                    <VBox spacing="10"
+                                          styleClass="content-card">
+
+                                        <HBox alignment="CENTER_LEFT">
+
+                                            <Label text="DAFTAR JADWAL"
+                                                   styleClass="section-title"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="Pilih baris untuk mengubah atau menghapus data."
+                                                   styleClass="helper-text"/>
+
+                                        </HBox>
+
+                                        <TableView fx:id="scheduleTable"
+                                                   prefHeight="300"
+                                                   minHeight="240"
+                                                   styleClass="data-table">
+
+                                            <columns>
+
+                                                <TableColumn fx:id="scheduleIdColumn"
+                                                             text="ID"
+                                                             prefWidth="55"/>
+
+                                                <TableColumn fx:id="scheduleRouteColumn"
+                                                             text="Rute"
+                                                             prefWidth="210"/>
+
+                                                <TableColumn fx:id="scheduleFerryColumn"
+                                                             text="Kapal"
+                                                             prefWidth="145"/>
+
+                                                <TableColumn fx:id="scheduleServiceColumn"
+                                                             text="Layanan"
+                                                             prefWidth="100"/>
+
+                                                <TableColumn fx:id="scheduleDepartureColumn"
+                                                             text="Keberangkatan"
+                                                             prefWidth="180"/>
+
+                                                <TableColumn fx:id="scheduleDeckColumn"
+                                                             text="Deck"
+                                                             prefWidth="70"/>
+
+                                            </columns>
+
+                                        </TableView>
+
+                                    </VBox>
+
+                                </VBox>
+                            </content>
+
+                        </ScrollPane>
+                    </content>
+
+                </Tab>
+
+                <!-- TAB BOOKING DAN PEMBAYARAN -->
+                <Tab text="Booking &amp; Pembayaran">
+
+                    <content>
+                        <ScrollPane fitToWidth="true"
+                                    fitToHeight="false"
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="AS_NEEDED"
+                                    pannable="true"
+                                    styleClass="content-scroll">
+
+                            <content>
+                                <VBox spacing="18"
+                                      styleClass="page-content">
+
+                                    <VBox spacing="5">
+
+                                        <Label text="Monitoring transaksi"
+                                               styleClass="page-title"/>
+
+                                        <Label text="Periksa booking customer dan konfirmasi pembayaran transfer bank yang sudah diterima."
+                                               styleClass="muted-text"
+                                               wrapText="true"/>
+
+                                    </VBox>
+
+                                    <HBox spacing="10">
+
+                                        <Button text="Muat ulang data"
+                                                onAction="#handleRefreshBookings"
+                                                styleClass="secondary-button"/>
+
+                                        <Button text="Konfirmasi Pembayaran Terpilih"
+                                                onAction="#handleConfirmPayment"
+                                                styleClass="primary-button"/>
+
+                                    </HBox>
+
+                                    <TableView fx:id="bookingsTable"
+                                               prefHeight="420"
+                                               minHeight="260"
+                                               styleClass="data-table">
+
+                                        <columns>
+
+                                            <TableColumn fx:id="bookingCodeColumn"
+                                                         text="Booking"
+                                                         prefWidth="170"/>
+
+                                            <TableColumn fx:id="bookingCustomerColumn"
+                                                         text="Customer"
+                                                         prefWidth="170"/>
+
+                                            <TableColumn fx:id="bookingRouteColumn"
+                                                         text="Rute"
+                                                         prefWidth="190"/>
+
+                                            <TableColumn fx:id="bookingDepartureColumn"
+                                                         text="Berangkat"
+                                                         prefWidth="170"/>
+
+                                            <TableColumn fx:id="bookingCountColumn"
+                                                         text="Tiket"
+                                                         prefWidth="70"/>
+
+                                            <TableColumn fx:id="bookingTotalColumn"
+                                                         text="Total"
+                                                         prefWidth="150"/>
+
+                                            <TableColumn fx:id="bookingBankColumn"
+                                                         text="Bank"
+                                                         prefWidth="90"/>
+
+                                            <TableColumn fx:id="bookingReferenceColumn"
+                                                         text="Referensi transfer"
+                                                         prefWidth="170"/>
+
+                                            <TableColumn fx:id="bookingPaymentColumn"
+                                                         text="Status pembayaran"
+                                                         prefWidth="170"/>
+
+                                        </columns>
+
+                                    </TableView>
+
+                                    <Label text="Konfirmasi hanya dapat dilakukan pada baris dengan status MENUNGGU_KONFIRMASI. Semua perubahan tersimpan di PostgreSQL."
+                                           styleClass="helper-text"
+                                           wrapText="true"/>
+
+                                </VBox>
+                            </content>
+
+                        </ScrollPane>
+                    </content>
+
+                </Tab>
+
+            </tabs>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
